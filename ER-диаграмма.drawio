@@ -1,0 +1,50 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="ER-диаграмма" id="er">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="users" value="Пользователи" style="swimlane;fontStyle=1;horizontal=1;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="40" y="60" width="260" height="174" as="geometry"/></mxCell>
+<mxCell id="users_0" value="PK  код (Счётчик)" style="text;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="users"><mxGeometry y="30" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="users_1" value="ФИО (Текст 100)" style="text;align=left;spacingLeft=8;" vertex="1" parent="users"><mxGeometry y="54" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="users_2" value="почта (Текст 100)" style="text;align=left;spacingLeft=8;" vertex="1" parent="users"><mxGeometry y="78" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="users_3" value="телефон (Текст 30)" style="text;align=left;spacingLeft=8;" vertex="1" parent="users"><mxGeometry y="102" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="users_4" value="пароль (Текст 255)" style="text;align=left;spacingLeft=8;" vertex="1" parent="users"><mxGeometry y="126" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="users_5" value="роль (Текст 20)" style="text;align=left;spacingLeft=8;" vertex="1" parent="users"><mxGeometry y="150" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings" value="Брони" style="swimlane;fontStyle=1;horizontal=1;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="430" y="40" width="280" height="246" as="geometry"/></mxCell>
+<mxCell id="bookings_0" value="PK  код (Счётчик)" style="text;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="bookings"><mxGeometry y="30" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings_1" value="FK  код_пользователя (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="bookings"><mxGeometry y="54" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings_2" value="FK  код_места (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="bookings"><mxGeometry y="78" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings_3" value="FK  код_тарифа (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="bookings"><mxGeometry y="102" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings_4" value="начало (Дата/время)" style="text;align=left;spacingLeft=8;" vertex="1" parent="bookings"><mxGeometry y="126" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings_5" value="часов (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="bookings"><mxGeometry y="150" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings_6" value="окончание (Дата/время)" style="text;align=left;spacingLeft=8;" vertex="1" parent="bookings"><mxGeometry y="174" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings_7" value="итого (Денежный)" style="text;align=left;spacingLeft=8;" vertex="1" parent="bookings"><mxGeometry y="198" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="bookings_8" value="статус (Текст 20)" style="text;align=left;spacingLeft=8;" vertex="1" parent="bookings"><mxGeometry y="222" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="places" value="Места" style="swimlane;fontStyle=1;horizontal=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="840" y="40" width="260" height="198" as="geometry"/></mxCell>
+<mxCell id="places_0" value="PK  код (Счётчик)" style="text;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="places"><mxGeometry y="30" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="places_1" value="номер_места (Текст 10)" style="text;align=left;spacingLeft=8;" vertex="1" parent="places"><mxGeometry y="54" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="places_2" value="адрес (Текст 150)" style="text;align=left;spacingLeft=8;" vertex="1" parent="places"><mxGeometry y="78" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="places_3" value="зона (Текст 50)" style="text;align=left;spacingLeft=8;" vertex="1" parent="places"><mxGeometry y="102" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="places_4" value="активно (Логический)" style="text;align=left;spacingLeft=8;" vertex="1" parent="places"><mxGeometry y="126" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="places_5" value="широта (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="places"><mxGeometry y="150" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="places_6" value="долгота (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="places"><mxGeometry y="174" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="tariffs" value="Тарифы" style="swimlane;fontStyle=1;horizontal=1;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="840" y="330" width="260" height="150" as="geometry"/></mxCell>
+<mxCell id="tariffs_0" value="PK  код (Счётчик)" style="text;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="tariffs"><mxGeometry y="30" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="tariffs_1" value="название_тарифа (Текст 50)" style="text;align=left;spacingLeft=8;" vertex="1" parent="tariffs"><mxGeometry y="54" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="tariffs_2" value="цена_за_час (Денежный)" style="text;align=left;spacingLeft=8;" vertex="1" parent="tariffs"><mxGeometry y="78" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="tariffs_3" value="мин_часов (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="tariffs"><mxGeometry y="102" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="tariffs_4" value="макс_часов (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="tariffs"><mxGeometry y="126" width="260" height="24" as="geometry"/></mxCell>
+<mxCell id="payments" value="Платежи" style="swimlane;fontStyle=1;horizontal=1;startSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="430" y="440" width="280" height="174" as="geometry"/></mxCell>
+<mxCell id="payments_0" value="PK  код (Счётчик)" style="text;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="payments"><mxGeometry y="30" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="payments_1" value="FK  код_брони (Число)" style="text;align=left;spacingLeft=8;" vertex="1" parent="payments"><mxGeometry y="54" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="payments_2" value="номер_счета (Текст 30)" style="text;align=left;spacingLeft=8;" vertex="1" parent="payments"><mxGeometry y="78" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="payments_3" value="сумма (Денежный)" style="text;align=left;spacingLeft=8;" vertex="1" parent="payments"><mxGeometry y="102" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="payments_4" value="статус (Текст 20)" style="text;align=left;spacingLeft=8;" vertex="1" parent="payments"><mxGeometry y="126" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="payments_5" value="дата_оплаты (Дата/время)" style="text;align=left;spacingLeft=8;" vertex="1" parent="payments"><mxGeometry y="150" width="280" height="24" as="geometry"/></mxCell>
+<mxCell id="e1" value="1 : N" style="endArrow=ERmany;startArrow=ERmandOne;endFill=0;startFill=0;html=1;" edge="1" parent="1" source="users" target="bookings"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="1 : N" style="endArrow=ERmany;startArrow=ERmandOne;endFill=0;startFill=0;html=1;" edge="1" parent="1" source="places" target="bookings"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="1 : N" style="endArrow=ERmany;startArrow=ERmandOne;endFill=0;startFill=0;html=1;" edge="1" parent="1" source="tariffs" target="bookings"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="1 : 1" style="endArrow=ERmandOne;startArrow=ERmandOne;endFill=0;startFill=0;html=1;" edge="1" parent="1" source="bookings" target="payments"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
