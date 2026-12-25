@@ -1,0 +1,30 @@
+{# Список мест со статусом «свободно/занято» и форма бронирования; форма отправляет данные на /book. #}
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Забронировать место</h2>
+  <form class="row" method="post" action="{{ url_for('book') }}">
+    <label>Место
+      <select name="place_id">{% for p in places %}
+        <option value="{{ p.код }}">{{ p.номер_места }} — {{ p.адрес }}</option>{% endfor %}
+      </select></label>
+    <label>Начало<input type="datetime-local" name="start" value="{{ now }}" required></label>
+    <label>Часов<input type="number" name="hours" value="2" min="1" max="24" style="width:80px" required></label>
+    <label>Тариф
+      <select name="tariff_id">{% for t in tariffs %}
+        <option value="{{ t.код }}">{{ t.название_тарифа }} — {{ '%.0f'|format(t.цена_за_час) }} ₽/ч ({{ t.мин_часов }}–{{ t.макс_часов }} ч)</option>{% endfor %}
+      </select></label>
+    <button>К оплате</button>
+  </form>
+</div>
+<div class="card">
+  <h2>Парковочные места</h2>
+  <table>
+    <tr><th>Место</th><th>Адрес</th><th>Зона</th><th>Сейчас</th></tr>
+    {% for p in places %}<tr>
+      <td>{{ p.номер_места }}</td><td>{{ p.адрес }}</td><td>{{ p.зона }}</td>
+      <td>{% if p.код in busy %}<span class="busy">занято</span>{% else %}<span class="free">свободно</span>{% endif %}</td>
+    </tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

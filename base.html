@@ -1,0 +1,42 @@
+{# Общий шаблон: верхнее меню, стили и сообщения (flash). Остальные страницы вставляют своё содержимое в block content. #}
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Парковки Ижевска</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1d2433; --muted:#6b7280; --accent:#2563eb; --line:#e5e7eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#11151c; --card:#1a202b; --text:#e6e9ef; --muted:#9aa3b2; --accent:#5b8def; --line:#2a3241; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  nav { display:flex; gap:16px; align-items:center; padding:12px 20px; background:var(--card); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  nav b { margin-right:auto; }
+  a { color:var(--accent); text-decoration:none; }
+  main { max-width:960px; margin:20px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:18px; }
+  table { width:100%; border-collapse:collapse; display:block; overflow-x:auto; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  input,select,button { font:inherit; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); }
+  button,.btn { background:var(--accent); color:#fff; border:0; cursor:pointer; padding:9px 16px; border-radius:8px; display:inline-block; }
+  form.row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  label { display:flex; flex-direction:column; font-size:14px; color:var(--muted); gap:4px; }
+  .flash { background:#fef3c7; color:#78350f; padding:10px 14px; border-radius:8px; margin-bottom:14px; }
+  .free { color:#16a34a; } .busy { color:#dc2626; } .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<nav>
+  <b>🅿️ Парковки Ижевска</b>
+  {% if session.uid %}
+    {% if session.role == 'администратор' %}<a href="{{ url_for('admin') }}">Админ-панель</a>
+    {% else %}<a href="{{ url_for('places') }}">Места</a><a href="{{ url_for('my') }}">Мои брони</a>{% endif %}
+    <span class="muted">{{ session.name }}</span><a href="{{ url_for('logout') }}">Выйти</a>
+  {% endif %}
+</nav>
+<main>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{# Админ-панель: управление местами и тарифами, список всех броней с кнопкой отмены. #}
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Места</h2>
+  <form class="row" method="post" action="{{ url_for('place_add') }}">
+    <label>Номер<input name="place_number" required style="width:90px"></label>
+    <label>Адрес<input name="address" required value="г. Ижевск, "></label>
+    <label>Зона<input name="zone" required style="width:120px"></label>
+    <button>Добавить</button>
+  </form>
+  <table>
+    <tr><th>Место</th><th>Адрес</th><th>Зона</th><th>Активно</th><th></th></tr>
+    {% for p in places %}<tr>
+      <td>{{ p.номер_места }}</td><td>{{ p.адрес }}</td><td>{{ p.зона }}</td>
+      <td>{{ 'да' if p.активно else 'нет' }}</td>
+      <td><a href="{{ url_for('place_toggle', pid=p.код) }}">{{ 'отключить' if p.активно else 'включить' }}</a></td>
+    </tr>{% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Тарифы</h2>
+  <form class="row" method="post" action="{{ url_for('tariff_add') }}">
+    <label>Название<input name="tariff_name" required></label>
+    <label>₽/час<input name="price" type="number" step="0.01" min="0" required style="width:90px"></label>
+    <label>Мин. ч<input name="min_hours" type="number" min="1" value="1" required style="width:80px"></label>
+    <label>Макс. ч<input name="max_hours" type="number" min="1" value="12" required style="width:80px"></label>
+    <button>Добавить</button>
+  </form>
+  <table>
+    <tr><th>Тариф</th><th>₽/час</th><th>Часы</th><th></th></tr>
+    {% for t in tariffs %}<tr>
+      <td>{{ t.название_тарифа }}</td><td>{{ '%.2f'|format(t.цена_за_час) }}</td><td>{{ t.мин_часов }}–{{ t.макс_часов }}</td>
+      <td><a href="{{ url_for('tariff_delete', tid=t.код) }}">удалить</a></td>
+    </tr>{% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Все брони</h2>
+  <table>
+    <tr><th>№</th><th>Пользователь</th><th>Место</th><th>Начало</th><th>Часов</th><th>Тариф</th><th>Сумма</th><th>Статус</th><th></th></tr>
+    {% for b in bookings %}<tr>
+      <td>{{ b.код }}</td><td>{{ b.ФИО }}</td><td>{{ b.номер_места }}</td>
+      <td>{{ b.начало.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ b.часов }}</td><td>{{ b.название_тарифа }}</td>
+      <td>{{ '%.2f'|format(b.итого) }} ₽</td><td>{{ b.статус }}</td>
+      <td>{% if b.статус != 'отменена' %}<a href="{{ url_for('booking_cancel', bid=b.код) }}">отменить</a>{% endif %}</td>
+    </tr>{% else %}<tr><td colspan="9" class="muted">Броней пока нет</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

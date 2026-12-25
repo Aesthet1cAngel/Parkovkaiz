@@ -1,0 +1,18 @@
+{# История броней пользователя: статус «новая» ведёт на оплату, «оплачено» и «отменена» просто показываются. #}
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Мои брони</h2>
+  <table>
+    <tr><th>№</th><th>Место</th><th>Адрес</th><th>Начало</th><th>Часов</th><th>Тариф</th><th>Сумма</th><th>Статус</th></tr>
+    {% for b in bookings %}<tr>
+      <td>{{ b.код }}</td><td>{{ b.номер_места }}</td><td>{{ b.адрес }}</td>
+      <td>{{ b.начало.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ b.часов }}</td><td>{{ b.название_тарифа }}</td>
+      <td>{{ '%.2f'|format(b.итого) }} ₽</td>
+      <td>{% if b.статус == 'новая' %}<a href="{{ url_for('pay', booking_id=b.код) }}">ожидает оплаты →</a>
+          {% elif b.статус == 'оплачено' %}<span class="free">оплачено</span>
+          {% else %}<span class="busy">отменено</span>{% endif %}</td>
+    </tr>{% else %}<tr><td colspan="8" class="muted">Броней пока нет</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

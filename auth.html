@@ -1,0 +1,20 @@
+{# Вход и регистрация: одна форма, режим (mode) задаёт функция login() или register() в app.py. #}
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:40px auto">
+  <h2>{{ 'Регистрация' if mode == 'register' else 'Вход' }}</h2>
+  <form method="post" style="display:flex;flex-direction:column;gap:12px">
+    {% if mode == 'register' %}
+      <label>Имя<input name="full_name" required></label>
+      <label>Телефон<input name="phone"></label>
+    {% endif %}
+    <label>Email<input name="email" type="email" required></label>
+    <label>Пароль<input name="password" type="password" required></label>
+    <button>{{ 'Зарегистрироваться' if mode == 'register' else 'Войти' }}</button>
+  </form>
+  <p class="muted">
+    {% if mode == 'register' %}Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>
+    {% else %}Нет аккаунта? <a href="{{ url_for('register') }}">Регистрация</a>{% endif %}
+  </p>
+</div>
+{% endblock %}

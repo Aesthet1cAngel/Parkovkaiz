@@ -1,0 +1,26 @@
+{# Блок «Погода на парковке». Подключается внутрь pay.html командой include.
+   Переменная extra приходит из app.py (функция pay): None — кнопку ещё не нажимали,
+   иначе словарь с полем error (ошибка) или с text, source, url, demo (результат). #}
+<section aria-label="Внешние данные">
+  <h3>Погода на парковке</h3>
+  {# Показываем результат только после нажатия кнопки #}
+  {% if extra %}
+    {# Сервис не ответил или вернул неверные данные: выводим сообщение вместо результата #}
+    {% if extra.error %}
+      <p role="alert">{{ extra.error }}</p>
+    {% else %}
+      {# В режиме demo показываем пометку, что данные учебные #}
+      {% if extra.demo %}<strong>Учебный пример</strong>{% endif %}
+      <p>Температура воздуха: {{ extra.text }}</p>
+      {% if not extra.demo %}
+        <a href="{{ extra.url }}">{{ extra.source }}</a>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+  {# Кнопка отправляет GET-запрос с ?extra=1 на ту же страницу; форма не вложена в форму оплаты #}
+  <form method="get">
+    <button type="submit" name="extra" value="1">
+      Показать температуру сейчас
+    </button>
+  </form>
+</section>

@@ -1,0 +1,15 @@
+{# Страница оплаты брони. Данные b (бронь) и pm (платёж) передаёт функция pay() из app.py. #}
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:460px;margin:30px auto">
+  <h2>Оплата брони №{{ b.код }}</h2>
+  <p class="muted">Демонстрационная оплата: деньги не списываются.</p>
+  <p>Номер счёта:<br><b style="font-size:20px">{{ pm.номер_счета }}</b></p>
+  <p>Период: {{ b.начало.strftime('%d.%m.%Y %H:%M') }} — {{ b.окончание.strftime('%d.%m.%Y %H:%M') }} ({{ b.часов }} ч)</p>
+  <p>К оплате: <b style="font-size:22px">{{ '%.2f'|format(pm.сумма) }} ₽</b></p>
+  {# Кнопка «Оплатить»: POST-запрос, после него бронь получает статус «оплачено» #}
+  <form method="post"><button style="width:100%;padding:12px">Оплатить</button></form>
+  {# Блок с кнопкой «Показать температуру сейчас» (внешний API) #}
+  {% include "_project_api.html" %}
+</div>
+{% endblock %}
